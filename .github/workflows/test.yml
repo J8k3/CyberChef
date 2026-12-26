@@ -1,0 +1,34 @@
+name: Test
+# Lint and unit tests for pull requests. Build and Deploy only runs on
+# pushes to master (and deploys), so without this a PR gets no checks.
+on:
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set node version
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npx grunt lint
+
+      - name: Unit Tests
+        env:
+          NODE_OPTIONS: --max_old_space_size=2048
+        run: |
+          npm test
+          npm run testnodeconsumer
