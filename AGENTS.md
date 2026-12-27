@@ -41,6 +41,10 @@ Follow `CONTRIBUTING.md` coding conventions: 4-space indentation, CamelCase clas
 - Do not split a change just to make it look smaller; split when a reviewer would genuinely benefit from evaluating the pieces independently.
 - When CI flags a lint or test failure after a push, fix locally and **amend or squash into the failing commit** (using `git push --force-with-lease`) rather than adding a new fix commit on top.
 
+## Dependency Alerts (Standing Instruction)
+
+This repo is a fork of `gchq/CyberChef` and inherits upstream's dependency alerts at all times. Do not dismiss a Dependabot alert that upstream also has, and do not clear one with `overrides` or a major version bump that upstream has not made. Those alerts close when upstream fixes them and this fork syncs.
+
 ## APC Cross-Reference (Standing Instruction)
 
 Whenever a payment cryptography question arises — algorithm behavior, key types, format support, operation design, test vector validation — **first query the APC-agent MCP tools** to check what AWS Payment Cryptography exposes for that operation. Use ToolSearch to load the relevant tool before calling it.
